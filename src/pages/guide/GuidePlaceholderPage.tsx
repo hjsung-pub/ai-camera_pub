@@ -1,12 +1,12 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 type GuidePlaceholderPageProps = {
   title: string;
 };
 
 export const GuidePlaceholderPage = ({ title }: GuidePlaceholderPageProps) => {
-  const [searchParams] = useSearchParams();
-  const resolvedTitle = searchParams.get('title')?.trim() || title;
+  const location = useLocation();
+  const resolvedTitle = (location.state as { title?: string } | null)?.title?.trim() || title;
 
   return (
     <div className="guide-content">

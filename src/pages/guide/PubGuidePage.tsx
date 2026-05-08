@@ -23,7 +23,8 @@ export const PubGuidePage = () => {
         {SAMPLE_TASKS.map((task) => (
           <Link
             key={task.path}
-            to={`${task.path}?${new URLSearchParams({ title: task.title }).toString()}`}
+            to={task.path}
+            state={{ title: task.title }}
             className="btn btn-secondary"
             style={{ display: 'block', marginBottom: '10px', textAlign: 'left' }}
           >

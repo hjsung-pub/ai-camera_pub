@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const INPUT_COMPONENTS = [
   '라디오 (Radio)',
@@ -11,8 +11,8 @@ const INPUT_COMPONENTS = [
 ];
 
 export const InputFormPage = () => {
-  const [searchParams] = useSearchParams();
-  const pageTitle = searchParams.get('title')?.trim() || 'form 컴포넌트';
+  const location = useLocation();
+  const pageTitle = (location.state as { title?: string } | null)?.title?.trim() || 'form 컴포넌트';
 
   return (
     <div className="guide-content">

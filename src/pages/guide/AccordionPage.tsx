@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 type AccordionItem = {
   id: string;
@@ -41,8 +41,9 @@ const ACCORDION_ITEMS: AccordionItem[] = [
 ];
 
 export const AccordionPage = () => {
-  const [searchParams] = useSearchParams();
-  const pageTitle = searchParams.get('title')?.trim() || '아코디언 기능 (Accordion)';
+  const location = useLocation();
+  const pageTitle =
+    (location.state as { title?: string } | null)?.title?.trim() || '아코디언 기능 (Accordion)';
   const [openItemId, setOpenItemId] = useState<string | null>(ACCORDION_ITEMS[0]?.id ?? null);
 
   const handleToggle = (itemId: string) => {

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const PULL_THRESHOLD = 50;
 const MAX_PULL_DISTANCE = 100;
@@ -15,8 +15,10 @@ const createItems = () => {
 };
 
 export const PullToRefreshPage = () => {
-  const [searchParams] = useSearchParams();
-  const pageTitle = searchParams.get('title')?.trim() || '아래로 당겨서 새로고침 (Pull to Refresh)';
+  const location = useLocation();
+  const pageTitle =
+    (location.state as { title?: string } | null)?.title?.trim() ||
+    '아래로 당겨서 새로고침 (Pull to Refresh)';
 
   // 스크롤 위치/터치 시작점/현재 당김 거리를 ref로 들고 있어
   // 터치 이벤트 사이에서도 최신 값을 안전하게 참조한다.

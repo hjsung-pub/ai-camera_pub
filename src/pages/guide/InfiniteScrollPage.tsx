@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const INITIAL_VISIBLE_COUNT = 20;
 const LOAD_MORE_COUNT = 10;
@@ -12,6 +13,9 @@ const createItems = () =>
   }));
 
 export const InfiniteScrollPage = () => {
+  const location = useLocation();
+  const pageTitle =
+    (location.state as { title?: string } | null)?.title?.trim() || '무한 스크롤 (Infinite Scroll)';
   const allItems = useMemo(createItems, []);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -44,7 +48,7 @@ export const InfiniteScrollPage = () => {
 
   return (
     <div className="guide-content" onScroll={handleScroll}>
-      <h1 className="guide-title">무한 스크롤 (Infinite Scroll)</h1>
+      <h1 className="guide-title">{pageTitle}</h1>
 
       <div className="guide-box">
         <p>
