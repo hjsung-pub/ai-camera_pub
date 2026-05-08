@@ -1,0 +1,69 @@
+@use '@styles/abstracts' as *;
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: $radius-sm;
+  padding: $radius-md 16px;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input,
+textarea {
+  border: 1px solid #ddd;
+  border-radius: $radius-sm;
+  padding: $radius-md 12px;
+  font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+  @include focus-ring;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #555;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  @include focus-ring;
+}

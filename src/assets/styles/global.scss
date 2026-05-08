@@ -1,0 +1,20 @@
+/* 스타일 인덱스 파일 - SCSS 아키텍처 진입점 */
+@use 'abstracts/index';
+
+@use 'base/font';
+@use 'base/reset';
+@use 'base/utilities';
+
+@use 'layout/layout';
+@use 'layout/navigation';
+
+@use 'components/card';
+@use 'components/form';
+@use 'components/button';
+@use 'components/list';
+@use 'components/popup';
+@use 'components/spinner';
+
+@use 'pages/home';
+@use 'pages/about';
+@use 'pages/contact';
