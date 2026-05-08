@@ -6,7 +6,7 @@ import { AppStateProvider } from './store/AppStateContext';
 import '@styles/global.scss';
 const queryClient = new QueryClient();
 // 진입점에서 전역 상태 Provider를 감싸 어디서든 일정/페이지 상태를 공유합니다.
-ReactDOM.createRoot(document.getElementById('root')!).render(
+ReactDOM.createRoot(document.body).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <AppStateProvider>

@@ -1,0 +1,11 @@
+// ============================================================
+// safe area
+// ============================================================
+
+/* iOS Safari 전용 */
+@supports (-webkit-touch-callout: none) {
+    .wrapper{padding-bottom: env(safe-area-inset-bottom);}
+    .header{padding-top:env(safe-area-inset-top);}
+    .splash-wrap{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+    .login-wrap{padding-top: calc(env(safe-area-inset-top) + 2.4rem);padding-bottom: calc(env(safe-area-inset-bottom) + 4rem);}  
+  }

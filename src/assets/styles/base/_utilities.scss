@@ -173,9 +173,16 @@
   flex: 2 1 0;
 }
 
-.full,
-.w100p {
+.full {
   width: 100% !important;
+}
+
+@for $i from 0 through 10 {
+  $percent: $i * 10;
+
+  .w#{$percent}p {
+    width: $percent * 1% !important;
+  }
 }
 
 .h100p {

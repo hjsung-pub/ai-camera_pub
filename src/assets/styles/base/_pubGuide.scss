@@ -1,0 +1,152 @@
+.guide-content{
+  padding: 2rem;
+  flex: 1 1 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  .guide-title{
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 2rem;
+  }
+  
+  .guide-box{
+    padding: 2rem;
+    border-radius: 1rem;
+    background-color: #f0f0f0;
+    color: #555;
+    line-height: 1.5;
+  
+    > p {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+
+
+.pull-refresh-page{
+  overscroll-behavior-y: contain;
+}
+
+.pull-refresh-indicator{
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pull-refresh-indicator__text{
+  font-size: 1.4rem;
+  color: #666;
+  padding: 0.8rem 1.2rem;
+}
+
+.pull-refresh-indicator__text.is-refreshing{
+  color: #0f65f5;
+  font-weight: 600;
+}
+
+.pull-refresh-content{
+  min-height: 100%;
+}
+
+.pull-refresh-meta{
+  margin: 2rem 0;
+  color: #666;
+  font-size: 1.4rem;
+}
+
+.pull-refresh-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pull-refresh-list__item{
+  border: 1px solid #e5e5e5;
+  border-radius: 0.8rem;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 0.8rem;
+  background-color: #fff;
+
+  strong,
+  span{
+    display: block;
+  }
+
+  span{
+    margin-top: 0.4rem;
+    color: #666;
+    font-size: 1.3rem;
+  }
+}
+
+.accordion-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.accordion-list__item{
+  border: 1px solid #e5e5e5;
+  border-radius: 0.8rem;
+  background-color: #fff;
+  overflow: hidden;
+
+  & + &{
+    margin-top: 0.8rem;
+  }
+}
+
+.accordion-list__trigger{
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.accordion-list__icon{
+  color: #666;
+  font-size: 1.6rem;
+  transition: transform 0.25s ease;
+}
+
+.accordion-list__content{
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 1.6rem;
+  color: #555;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  transition:
+    max-height 0.28s ease,
+    opacity 0.2s ease,
+    padding-top 0.28s ease,
+    padding-bottom 0.28s ease;
+}
+
+.accordion-list__item.is-open{
+  .accordion-list__icon{
+    transform: rotate(180deg);
+  }
+
+  .accordion-list__content{
+    max-height: 14rem;
+    opacity: 1;
+    padding-top: 0.2rem;
+    padding-bottom: 1.4rem;
+  }
+}

@@ -1,8 +1,11 @@
 /* 스타일 인덱스 파일 - SCSS 아키텍처 진입점 */
 @use 'abstracts/index';
 
+@use 'base/pubGuide';
+
 @use 'base/font';
 @use 'base/reset';
+@use 'base/common';
 @use 'base/utilities';
 
 @use 'layout/layout';
@@ -18,3 +21,4 @@
 @use 'pages/home';
 @use 'pages/about';
 @use 'pages/contact';
+@use 'pages/safearea';

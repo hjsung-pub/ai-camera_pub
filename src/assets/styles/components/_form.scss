@@ -31,15 +31,9 @@ textarea:focus {
   @include focus-ring;
 }
 
-a {
-  color: $color-primary;
-  text-decoration: none;
+a{
+  color: inherit;
 }
-
-a:hover {
-  text-decoration: underline;
-}
-
 
 .form-group {
   margin-bottom: 15px;
