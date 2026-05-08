@@ -90,8 +90,7 @@ export const PullToRefreshPage = () => {
       return;
     }
 
-    // 브라우저 기본 overscroll 새로고침을 막고 커스텀 동작만 사용한다.
-    event.preventDefault();
+    // 일부 브라우저의 passive touchmove 경고를 피하기 위해 preventDefault는 호출하지 않는다.
     setIsPulling(true);
     // 당김 거리를 약간 감쇠시켜 자연스러운 저항감을 만든다.
     setPullDistance(Math.min(MAX_PULL_DISTANCE, deltaY * 0.45));
@@ -143,9 +142,9 @@ export const PullToRefreshPage = () => {
 
           <div className="guide-box">
             <p>
-              리스트를 맨 위까지 올린 뒤 아래로 당기면 새 데이터 로딩이 시작됩니다.
+              리스트를 맨 위까지 올린 뒤 아래로 당기면 새 데이터 로딩이 시작됩니다. 
               <br />
-              임계치 이상 당긴 다음 손을 놓아 새로고침을 실행해 보세요.
+              임계치 이상 당긴 다음 손을 놓으면 새로고침이 실행되는 퍼블가이드 화면입니다.
             </p>
           </div>
 
@@ -153,7 +152,7 @@ export const PullToRefreshPage = () => {
             마지막 갱신 시간: {lastRefreshedAt.toLocaleTimeString('ko-KR')}
           </p>
 
-          <ul className="pull-refresh-list mt-20">
+          <ul className="pull-refresh-list mt20">
             {items.map((item) => (
               <li key={item.id} className="pull-refresh-list__item">
                 <strong>{item.label}</strong>
@@ -162,7 +161,7 @@ export const PullToRefreshPage = () => {
             ))}
           </ul>
 
-          <div className="mt-20">
+          <div className="mt20">
             <Link to="/pub-guide" className="btn btn-secondary">
               작업 목록으로 돌아가기
             </Link>

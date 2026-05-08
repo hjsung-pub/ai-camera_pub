@@ -192,22 +192,22 @@
 
 // ---- 마진/패딩 유틸 (자주 쓰는 것만 최소) ----
 @each $step in (0, 4, 8, 10, 12, 16, 20, 24, 32, 40) {
-  .mt-#{$step} {
+  .mt#{$step} {
     margin-top: #{$step * 0.1}rem;
   }
-  .mb-#{$step} {
+  .mb#{$step} {
     margin-bottom: #{$step * 0.1}rem;
   }
-  .mr-#{$step} {
+  .mr#{$step} {
     margin-right: #{$step * 0.1}rem;
   }
-  .ml-#{$step} {
+  .ml#{$step} {
     margin-left: #{$step * 0.1}rem;
   }
-  .pt-#{$step} {
+  .pt#{$step} {
     padding-top: #{$step * 0.1}rem;
   }
-  .pb-#{$step} {
+  .pb#{$step} {
     padding-bottom: #{$step * 0.1}rem;
   }
 }

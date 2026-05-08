@@ -31,7 +31,7 @@ export const AboutPage = () => {
         <p>이 앱은 AI 카메라 기능을 제공하는 React 애플리케이션입니다.</p>
         <p>일정 관리와 Android 브릿지 통신을 지원합니다.</p>
 
-        <div className="form-group mt-20">
+        <div className="form-group mt20">
           <label>입력 테스트:</label>
           <input
             type="text"
@@ -41,11 +41,11 @@ export const AboutPage = () => {
           />
         </div>
 
-        <div className="mt-20">
+        <div className="mt20">
           <p>입력된 값: <strong>{String(pageState[PAGE_KEY]?.input || '없음')}</strong></p>
         </div>
 
-        <div className="card mt-20">
+        <div className="card mt20">
           <h3>사용자 정보 예시</h3>
           {user ? (
             <div>
@@ -53,7 +53,7 @@ export const AboutPage = () => {
               <p><strong>이메일:</strong> {user.email}</p>
               <p><strong>역할:</strong> {user.role}</p>
               <p><strong>테마:</strong> {user.preferences.theme}</p>
-              <button className="btn btn-danger mt-10" onClick={logout}>
+              <button className="btn btn-danger mt10" onClick={logout}>
                 로그아웃
               </button>
             </div>

@@ -1,0 +1,45 @@
+@use '@styles/abstracts' as *;
+
+.tab-wrap{
+  overflow: hidden;
+  
+  .tab-list{
+    display: flex;
+    flex-direction: row;
+    background-color: #f8f8f8;
+  
+     > li{
+      flex: 1 1 auto;
+      width: 100%;
+  
+      .item{
+        width: 100%;
+        border: 0;
+        border-right: 1px solid #e6e6e6;
+        background: transparent;
+        height: 4.4rem;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #666;
+        cursor: pointer;
+      
+        &:last-child{
+          border-right: 0;
+        }
+  
+        &.is-active{
+          background-color: #fff;
+          color: #0f65f5;
+        }
+      }
+    }
+  }
+  
+  .tab-panel{
+    padding: 1.6rem;
+    border-top: 1px solid #e6e6e6;
+    color: #444;
+    line-height: 1.5;
+  }
+}
+

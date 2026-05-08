@@ -64,7 +64,7 @@ export const HomePage = () => {
         <h1 className="card-title">AI 카메라 분석</h1>
 
         {/* 폐쇄망 환경 상태 표시 */}
-        <div className="alert alert-info mb-20" style={{ backgroundColor: '#e7f3ff', borderLeft: '4px solid #2196F3' }}>
+        <div className="alert alert-info mb20" style={{ backgroundColor: '#e7f3ff', borderLeft: '4px solid #2196F3' }}>
           <strong>🔒 폐쇄망 환경</strong>
           <p style={{ marginTop: '5px', fontSize: '14px' }}>
             API: {import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'}<br/>
@@ -72,23 +72,23 @@ export const HomePage = () => {
         </div>
 
         {user ? (
-          <div className="mb-20">
+          <div className="mb20">
             <p>환영합니다, <strong>{user.name}</strong>님!</p>
             <p>이메일: {user.email}</p>
           </div>
         ) : (
-          <div className="alert alert-warning mb-20">
+          <div className="alert alert-warning mb20">
             로그인이 필요합니다.
           </div>
         )}
 
-        <div className="mb-20">
+        <div className="mb20">
           <h3>카메라 상태</h3>
           <p>브라우저: {browserInfo.name} {browserInfo.version}</p>
           <p>카메라 권한: {cameraGranted === null ? '확인 중...' : cameraGranted ? '허용됨' : '거부됨'}</p>
         </div>
 
-        <div className="button-group mb-20">
+        <div className="btn-wrap mb20">
           <button
             className="btn btn-primary"
             onClick={handleOpenCamera}
@@ -98,7 +98,7 @@ export const HomePage = () => {
           </button>
         </div>
 
-        <div className="mb-20">
+        <div className="mb20">
           <p>마지막 분석: {String(getPageState(PAGE_KEY).lastAnalysis ?? '없음')}</p>
         </div>
 
@@ -110,7 +110,7 @@ export const HomePage = () => {
           ) : (
             <div>
               {analysisResults.map((result) => (
-                <div key={result.id} className="card mb-10">
+                <div key={result.id} className="card mb10">
                   <img
                     src={result.imageUrl}
                     alt="분석된 이미지"

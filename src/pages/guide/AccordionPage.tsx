@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { Accordion } from '../../components/Accordion';
 
 type AccordionItem = {
   id: string;
@@ -42,51 +42,26 @@ const ACCORDION_ITEMS: AccordionItem[] = [
 
 export const AccordionPage = () => {
   const location = useLocation();
+  // Link state로 전달된 title이 없을 때를 대비해 기본 제목을 유지한다.
   const pageTitle =
     (location.state as { title?: string } | null)?.title?.trim() || '아코디언 기능 (Accordion)';
-  const [openItemId, setOpenItemId] = useState<string | null>(ACCORDION_ITEMS[0]?.id ?? null);
-
-  const handleToggle = (itemId: string) => {
-    setOpenItemId((prev) => (prev === itemId ? null : itemId));
-  };
 
   return (
     <div className="guide-content">
       <h1 className="guide-title">{pageTitle}</h1>
 
       <div className="guide-box">
-        <p>목록을 누르면 하단 상세 내용이 펼쳐지고, 다시 누르면 부드러운 애니메이션과 함께 닫힙니다.</p>
+        <p>목록을 누르면 하단 상세 내용이 펼쳐지고, 다시 누르면 부드러운 애니메이션과 함께 닫히는 아코디언 퍼블가이드 화면입니다.</p>
       </div>
 
-      <ul className="accordion-list mt-20">
-        {ACCORDION_ITEMS.map((item) => {
-          const isOpen = openItemId === item.id;
-          const contentId = `accordion-content-${item.id}`;
+      <Accordion
+        items={ACCORDION_ITEMS}
+        className="mt20"
+        renderTitle={(item) => <span>{item.title}<span>date</span></span>}
+        renderDescription={(item) => <div>{item.description}</div>}
+      />
 
-          return (
-            <li key={item.id} className={`accordion-list__item ${isOpen ? 'is-open' : ''}`}>
-              <button
-                type="button"
-                className="accordion-list__trigger"
-                onClick={() => handleToggle(item.id)}
-                aria-expanded={isOpen}
-                aria-controls={contentId}
-              >
-                <span>{item.title}</span>
-                <span className="accordion-list__icon" aria-hidden="true">
-                  ▾
-                </span>
-              </button>
-
-              <div id={contentId} className="accordion-list__content" role="region">
-                <p>{item.description}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="mt-20">
+      <div className="mt20">
         <Link to="/pub-guide" className="btn btn-secondary">
           작업 목록으로 돌아가기
         </Link>

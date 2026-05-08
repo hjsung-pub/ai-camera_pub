@@ -52,12 +52,11 @@ export const InfiniteScrollPage = () => {
 
       <div className="guide-box">
         <p>
-          최초에 20개 항목을 보여주고, 스크롤이 맨 아래에 도달하면 다음 항목 10개를 자동으로
-          불러옵니다.
+          최초에 20개 항목을 보여주고, 스크롤이 맨 아래에 도달하면 다음 항목 10개를 자동으로 불러오는 무한 스크롤 퍼블가이드 화면입니다.
         </p>
       </div>
 
-      <ul className="pull-refresh-list mt-20">
+      <ul className="pull-refresh-list mt20">
         {visibleItems.map((item) => (
           <li key={item.id} className="pull-refresh-list__item">
             <strong>{item.label}</strong>

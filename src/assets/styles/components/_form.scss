@@ -1,23 +1,5 @@
 @use '@styles/abstracts' as *;
 
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: $radius-sm;
-  padding: $radius-md 16px;
-  font-size: 14px;
-  transition: background-color 0.2s;
-}
-
-button:hover {
-  opacity: 0.9;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
 input,
 textarea {
   border: 1px solid #ddd;

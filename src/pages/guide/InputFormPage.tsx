@@ -19,10 +19,10 @@ export const InputFormPage = () => {
       <h1 className="guide-title">{pageTitle}</h1>
 
       <div className="guide-box">
-        <p>radio, checkbox, input text, select, DatePicker, Textarea, switch 컴포넌트</p>
+        <p>radio, checkbox, input text, select, DatePicker, Textarea, switch 컴포넌트 퍼블가이드 화면입니다.</p>
       </div>
 
-      <ul className="pull-refresh-list mt-20">
+      <ul className="pull-refresh-list mt20">
         {INPUT_COMPONENTS.map((name) => (
           <li key={name} className="pull-refresh-list__item">
             <strong>{name}</strong>
@@ -31,7 +31,7 @@ export const InputFormPage = () => {
         ))}
       </ul>
 
-      <div className="mt-20">
+      <div className="mt20">
         <Link to="/pub-guide" className="btn btn-secondary">
           작업 목록으로 돌아가기
         </Link>

@@ -11,6 +11,7 @@
     font-weight: 700;
     color: #333;
     margin-bottom: 2rem;
+    line-height: 1.33;
   }
   
   .guide-box{
@@ -31,6 +32,7 @@
 
 .pull-refresh-page{
   overscroll-behavior-y: contain;
+  touch-action: none;
 }
 
 .pull-refresh-indicator{
@@ -149,4 +151,95 @@
     padding-top: 0.2rem;
     padding-bottom: 1.4rem;
   }
+}
+
+.az-nav-layout{
+  position: relative;
+  display: flex;
+  gap: 1.6rem;
+}
+
+.az-nav-sections{
+  flex: 1 1 auto;
+}
+
+.az-section{
+  border: 1px solid #e5e5e5;
+  border-radius: 0.8rem;
+  background-color: #fff;
+  padding: 1.2rem 1.4rem;
+
+  & + &{
+    margin-top: 1rem;
+  }
+}
+
+.az-section__title{
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.az-section__list{
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.az-section__item{
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #efefef;
+
+  &:last-child{
+    border-bottom: 0;
+  }
+
+  strong,
+  span{
+    display: block;
+  }
+
+  strong{
+    color: #222;
+    font-weight: 600;
+  }
+
+  span{
+    margin-top: 0.4rem;
+    color: #666;
+    font-size: 1.3rem;
+  }
+}
+
+.az-index-nav{
+  position: sticky;
+  top: 1.2rem;
+  align-self: flex-start;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  border-radius: 0.8rem;
+  background-color: #f7f7f7;
+}
+
+.az-index-nav__button{
+  width: 2.6rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.az-index-nav__button.is-active{
+  background-color: #0f65f5;
+  color: #fff;
+}
+
+.az-index-nav__button:disabled{
+  color: #c5c5c5;
+  cursor: not-allowed;
 }

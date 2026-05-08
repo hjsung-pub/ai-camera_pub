@@ -94,7 +94,7 @@ export const HomePage = () => {
         <h1 className="card-title">AI 카메라 분석</h1>
 
         {/* 폐쇄망 환경 상태 표시 */}
-        <div className="alert alert-info mb-20" style={{ backgroundColor: '#e7f3ff', borderLeft: '4px solid #2196F3' }}>
+        <div className="alert alert-info mb20" style={{ backgroundColor: '#e7f3ff', borderLeft: '4px solid #2196F3' }}>
           <strong>🔒 폐쇄망 환경</strong>
           <p style={{ marginTop: '5px', fontSize: '14px' }}>
             API: {import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'}<br/>
@@ -102,23 +102,23 @@ export const HomePage = () => {
         </div>
 
         {user ? (
-          <div className="mb-20">
+          <div className="mb20">
             <p>환영합니다, <strong>{user.name}</strong>님!</p>
             <p>이메일: {user.email}</p>
           </div>
         ) : (
-          <div className="alert alert-warning mb-20">
+          <div className="alert alert-warning mb20">
             로그인이 필요합니다.
           </div>
         )}
 
-        <div className="mb-20">
+        <div className="mb20">
           <h3>카메라 상태</h3>
           <p>브라우저: {browserInfo.name} {browserInfo.version}</p>
           <p>카메라 권한: {cameraGranted === null ? '확인 중...' : cameraGranted ? '허용됨' : '거부됨'}</p>
         </div>
 
-        <div className="button-group mb-20">
+        <div className="btn-wrap mb20">
           <button
             className="btn btn-primary"
             onClick={handleOpenCamera}
@@ -128,12 +128,12 @@ export const HomePage = () => {
           </button>
         </div>
 
-        <div className="mb-20">
+        <div className="mb20">
           <p>마지막 분석: {String(getPageState(PAGE_KEY).lastAnalysis ?? '없음')}</p>
         </div>
 
         {/* 탭 선택 */}
-        <div className="mb-20">
+        <div className="mb20">
           <div style={{ display: 'flex', gap: '10px', borderBottom: '1px solid #ddd', marginBottom: '20px' }}>
             <button
               className={`btn btn-primary`}
@@ -152,7 +152,7 @@ export const HomePage = () => {
             ) : (
               <div>
                 {analysisResults.map((result) => (
-                  <div key={result.id} className="card mb-10">
+                  <div key={result.id} className="card mb10">
                     <img
                       src={result.imageUrl}
                       alt="분석된 이미지"
@@ -169,7 +169,7 @@ export const HomePage = () => {
           </div>
 
           {/* React Query API 호출 예제: 사용자 목록 */}
-          <div className="mt-20">
+          <div className="mt20">
             <h3>사용자 목록 (API 예제)</h3>
             {usersLoading ? (
               <p>사용자 목록을 불러오는 중...</p>
@@ -178,7 +178,7 @@ export const HomePage = () => {
             ) : usersResponse?.success && usersResponse.data ? (
               <div>
                 {usersResponse.data.map((userItem) => (
-                  <div key={userItem.id} className="card mb-10">
+                  <div key={userItem.id} className="card mb10">
                     <p><strong>이름:</strong> {userItem.name}</p>
                     <p><strong>이메일:</strong> {userItem.email}</p>
                     <p><strong>역할:</strong> {userItem.role}</p>

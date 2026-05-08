@@ -25,7 +25,7 @@ export const ContactPage = () => {
           />
         </div>
 
-        <div className="button-group">
+        <div className="btn-wrap">
           <button
             className="btn btn-primary"
             onClick={() => alert('메시지가 전송되었습니다!')}
@@ -34,7 +34,7 @@ export const ContactPage = () => {
           </button>
         </div>
 
-        <div className="mt-20">
+        <div className="mt20">
           <p>입력된 메시지: <strong>{String(pageState[PAGE_KEY]?.message || '없음')}</strong></p>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { PubGuidePage } from '../pages/guide/PubGuidePage';
+import { InputFormPage } from '../pages/guide/InputFormPage';
+import { PopupPage } from '../pages/guide/PopupPage';
+import { SpinnerPage } from '../pages/guide/SpinnerPage';
+import { TabPage } from '../pages/guide/TabPage';
+import { AccordionPage } from '../pages/guide/AccordionPage';
 import { PullToRefreshPage } from '../pages/guide/PullToRefreshPage';
 import { InfiniteScrollPage } from '../pages/guide/InfiniteScrollPage';
-import { PopupPage } from '../pages/guide/PopupPage';
-import { InputFormPage } from '../pages/guide/InputFormPage';
-import { AccordionPage } from '../pages/guide/AccordionPage';
 import { AZNavigationPage } from '../pages/guide/AZNavigationPage';
 
 export type GuideRouteConfig = {
@@ -30,6 +32,21 @@ export const guideRoutes: GuideRouteConfig[] = [
     wrapperClassName: 'page-pub-sample',
   },
   {
+    path: '/pub-guide/spinner',
+    element: <SpinnerPage />,
+    wrapperClassName: 'page-pub-sample',
+  },
+  {
+    path: '/pub-guide/tab',
+    element: <TabPage />,
+    wrapperClassName: 'page-pub-sample',
+  },
+  {
+    path: '/pub-guide/accordion',
+    element: <AccordionPage />,
+    wrapperClassName: 'page-pub-sample',
+  },
+  {
     path: '/pub-guide/pull-to-refresh',
     element: <PullToRefreshPage />,
     wrapperClassName: 'page-pub-sample',
@@ -37,11 +54,6 @@ export const guideRoutes: GuideRouteConfig[] = [
   {
     path: '/pub-guide/infinite-scroll',
     element: <InfiniteScrollPage />,
-    wrapperClassName: 'page-pub-sample',
-  },
-  {
-    path: '/pub-guide/accordion',
-    element: <AccordionPage />,
     wrapperClassName: 'page-pub-sample',
   },
   {
