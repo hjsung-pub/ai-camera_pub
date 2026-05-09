@@ -1,6 +1,5 @@
 @use '@styles/abstracts' as *;
 
-input,
 textarea {
   border: 1px solid #ddd;
   border-radius: $radius-sm;
@@ -8,13 +7,8 @@ textarea {
   font-size: 14px;
 }
 
-input:focus,
 textarea:focus {
   @include focus-ring;
-}
-
-a{
-  color: inherit;
 }
 
 .form-group {
@@ -42,4 +36,274 @@ a{
 .form-group textarea:focus,
 .form-group select:focus {
   @include focus-ring;
+}
+
+/* ============================================================
+  form input group
+============================================================ */
+.ipt-group{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  &.type-col{
+    flex-direction: column;
+  }
+}
+
+
+/* ============================================================
+  form input wrap
+============================================================ */
+.ipt-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 3.6rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+
+  input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 0;
+    font-size: 14px;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &:focus-within {
+    border-color: #007bff;
+  }
+
+  .ipt-wrap__actions {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-right: 10px;
+  }
+
+  .btn-clear {
+    position: relative;
+    width: 24px;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: url('/images/icon-popup-close.svg') no-repeat center / 14px auto;
+    cursor: pointer;
+  }
+
+  &.is-disabled .btn-clear,
+  &.is-readonly .btn-clear {
+    display: none;
+  }
+
+  .btn-pw-view {
+    width: 2.4rem;
+    height: 100%;
+    background: url('/images/icon-20-icon-20-view-hide.svg') no-repeat center center;
+    background-size: 2rem auto;
+    z-index: 1;
+  }
+
+  .btn-pw-view.on{
+    background-image: url('/images/icon-20-icon-20-view.svg');
+  }
+
+}
+
+/* ============================================================
+  form input radio
+============================================================ */
+.ipt-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  input {
+    @include blind;
+  }
+
+  span {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    padding-left: 28px;
+    color: #222;
+    font-size: 14px;
+    line-height: 1.4;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      transform: translateY(-50%);
+      background: url('/images/radiobutton-radio-off.svg') no-repeat center / contain;
+    }
+  }
+
+  input:checked + span::before {
+    background-image: url('/images/radiobutton-radio-on.svg');
+  }
+
+  input:disabled + span::before {
+    background-image: url('/images/radiobutton-radio-disabled.svg');
+  }
+
+  input:checked:disabled + span::before {
+    background-image: url('/images/radiobutton-radio-disabled-check.svg');
+  }
+
+  input:disabled + span {
+    color: #999;
+    cursor: not-allowed;
+  }
+
+  input:focus-visible + span::before {
+    @include focus-ring;
+    border-radius: 50%;
+  }
+
+  &.no-txt {
+    span {
+      padding-left: 20px;
+    }
+  }
+}
+
+/* ============================================================
+  form input checkbox
+============================================================ */ 
+.ipt-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  input {
+    @include blind;
+  }
+
+  span {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    padding-left: 28px;
+    color: #222;
+    font-size: 14px;
+    line-height: 1.4;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      transform: translateY(-50%);
+      background: url('/images/checkbox-check-off.svg') no-repeat center / contain;
+    }
+  }
+
+  input:checked + span::before {
+    background-image: url('/images/checkbox-check-on.svg');
+  }
+
+  input:disabled + span::before {
+    background-image: url('/images/checkbox-check-disabled.svg');
+  }
+
+  input:checked:disabled + span::before {
+    background-image: url('/images/checkbox-check-disabled-check.svg');
+  }
+
+  input:disabled + span {
+    color: #999;
+    cursor: not-allowed;
+  }
+
+  input:focus-visible + span::before {
+    @include focus-ring;
+    border-radius: 4px;
+  }
+
+  &.no-txt {
+    span {
+      padding-left: 20px;
+    }
+  }
+}
+
+/* ============================================================
+  form input switch
+============================================================ */
+.switch-box { 
+  display: flex;
+  flex-direction: 
+  row;gap: .8rem;
+
+  .ipt-switch {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .ipt-switch input[type="checkbox"] {
+    position: relative;
+    margin: 0 .5rem;
+    width: 3.4rem;
+    height: 2rem;
+    background-color: #c4c9d5;
+    border-radius: 1rem;
+    transition: background .3s;
+  }
+
+  .ipt-switch input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    margin-top: -.8rem;
+    left: .2rem;
+    width: 1.6rem;  
+    height: 1.6rem;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: left .3s;
+  }
+
+  .ipt-switch input[type="checkbox"]:checked {
+    background-color: #0a2972;
+  }
+
+  .ipt-switch input[type="checkbox"]:checked::after {
+    left: calc(100% - 1.8rem);
+  }
+
+  .ipt-switch input[type="checkbox"]:disabled {
+    background-color: #eef1f9;
+}
+
+  .ipt-switch input[type="checkbox"]:disabled::after {
+    background-color: #c4c9d5;
+  }
+
+  .ipt-switch input[type="checkbox"] + label {
+    margin: 0 .2rem;
+  }
 }

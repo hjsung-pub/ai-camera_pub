@@ -162,7 +162,7 @@ export const PullToRefreshPage = () => {
           </ul>
 
           <div className="mt20">
-            <Link to="/pub-guide" className="btn btn-secondary">
+            <Link to="/pub-guide" className="btn-txt secondary">
               작업 목록으로 돌아가기
             </Link>
           </div>

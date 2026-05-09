@@ -53,14 +53,14 @@ export const AboutPage = () => {
               <p><strong>이메일:</strong> {user.email}</p>
               <p><strong>역할:</strong> {user.role}</p>
               <p><strong>테마:</strong> {user.preferences.theme}</p>
-              <button className="btn btn-danger mt10" onClick={logout}>
+              <button className="btn-txt danger mt10" onClick={logout}>
                 로그아웃
               </button>
             </div>
           ) : (
             <div>
               <p>로그인되어 있지 않습니다.</p>
-              <button className="btn btn-primary" onClick={handleLoginExample}>
+              <button className="btn-txt primary" onClick={handleLoginExample}>
                 로그인 예시
               </button>
             </div>

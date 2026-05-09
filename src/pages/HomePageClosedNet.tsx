@@ -90,7 +90,7 @@ export const HomePage = () => {
 
         <div className="btn-wrap mb20">
           <button
-            className="btn btn-primary"
+            className="btn-txt primary"
             onClick={handleOpenCamera}
             disabled={!cameraGranted}
           >

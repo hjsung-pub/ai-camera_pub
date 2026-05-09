@@ -27,7 +27,7 @@ export const PubGuidePage = () => {
             key={task.path}
             to={task.path}
             state={{ title: task.title }}
-            className="btn btn-secondary"
+            className="btn-txt secondary"
             style={{ display: 'block', marginBottom: '10px', textAlign: 'left' }}
           >
             {task.title}

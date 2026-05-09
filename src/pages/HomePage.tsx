@@ -120,7 +120,7 @@ export const HomePage = () => {
 
         <div className="btn-wrap mb20">
           <button
-            className="btn btn-primary"
+            className="btn-txt primary"
             onClick={handleOpenCamera}
             disabled={!cameraGranted}
           >
@@ -136,7 +136,7 @@ export const HomePage = () => {
         <div className="mb20">
           <div style={{ display: 'flex', gap: '10px', borderBottom: '1px solid #ddd', marginBottom: '20px' }}>
             <button
-              className={`btn btn-primary`}
+              className={`btn primary`}
               style={{ borderBottom: '3px solid #007bff' }}
             >
               🤖 AI 분석 ({analysisResults.length})
@@ -183,7 +183,7 @@ export const HomePage = () => {
                     <p><strong>이메일:</strong> {userItem.email}</p>
                     <p><strong>역할:</strong> {userItem.role}</p>
                     <button
-                      className="btn btn-secondary btn-sm"
+                      className="btn-txt secondary sm"
                       onClick={() => {
                         // 뮤테이션 호출 예제
                         updateUserMutation.mutate({

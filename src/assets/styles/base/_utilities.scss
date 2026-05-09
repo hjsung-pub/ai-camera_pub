@@ -1,3 +1,5 @@
+@use '@styles/abstracts' as *;
+
 .right,
 .ta-r {
   text-align: right !important;
@@ -54,6 +56,10 @@
   visibility: hidden;
   font-size: 0;
   text-indent: -20000px;
+}
+
+.txt-blind{
+  @include blind;
 }
 
 .none {

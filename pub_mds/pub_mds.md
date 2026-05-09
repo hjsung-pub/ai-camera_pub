@@ -284,7 +284,7 @@ API 기본 주소는 `VITE_API_BASE_URL`을 우선 사용하고, 없으면 `http
 
 - `README.md`의 스타일 설명은 실제 코드와 다를 수 있습니다. 실제 구현은 전역 SCSS 방식입니다.
 - `HomePageClosedNet.tsx`는 존재하지만 라우팅되지 않습니다.
-- `alert-info`, `text-red-500`, `btn-sm` 클래스는 현재 SCSS 구조에 반영 완료되었으며, 향후 네이밍 컨벤션 통일 여부만 검토하면 됩니다.
+- `alert-info`, `text-red-500`, `sm` 클래스는 현재 SCSS 구조에 반영 완료되었으며, 향후 네이밍 컨벤션 통일 여부만 검토하면 됩니다.
 - 홈 화면 일부 UI가 인라인 스타일로 작성되어 있어 유지보수성이 낮습니다.
 - `HomePage.tsx` 안의 사용자 목록 API 영역은 예시 기능으로 보이며 최종 노출 여부 확인이 필요합니다.
 - `AboutPage`, `ContactPage`는 샘플 화면 성격이 강합니다. 실제 서비스에 필요한 화면인지 확인이 필요합니다.

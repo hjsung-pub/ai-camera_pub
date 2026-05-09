@@ -1,3 +1,7 @@
+// ============================================================
+// 퍼블가이드 스타일
+// ============================================================
+
 .guide-content{
   padding: 2rem;
   flex: 1 1 0;
@@ -13,6 +17,12 @@
     margin-bottom: 2rem;
     line-height: 1.33;
   }
+
+  .guide-sub-title{
+    display: block;
+    font-size: 1.4rem;
+    color: #666;
+  }
   
   .guide-box{
     padding: 2rem;
@@ -26,10 +36,43 @@
       overflow-wrap: anywhere;
     }
   }
+
+  .guide-list > li{
+    border: 1px solid #e5e5e5;
+    border-radius: 0.8rem;
+    background-color: #fff;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 0.8rem;
+
+    strong{
+      display: block;
+      margin-bottom: 1.2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #222;
+    }
+  }
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+
+  .card-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+  }
 }
 
 
-
+// ============================================================
+// 아래로 당겨서 새로고침 (Pull to Refresh)
+// ============================================================
 .pull-refresh-page{
   overscroll-behavior-y: contain;
   touch-action: none;
@@ -88,6 +131,9 @@
   }
 }
 
+// ============================================================
+// 아코디언 (Accordion)
+// ============================================================
 .accordion-list{
   list-style: none;
   margin: 0;
@@ -153,6 +199,9 @@
   }
 }
 
+// ============================================================
+// A-Z 네비게이션
+// ============================================================
 .az-nav-layout{
   position: relative;
   display: flex;
