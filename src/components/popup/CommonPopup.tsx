@@ -1,24 +1,24 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-export type PopupVariant = 'alert' | 'confirm' | 'custom';
+export type PopupVariant = 'alert' | 'confirm' | 'custom' | 'datepicker';
 
 export type CommonPopupProps = {
-  open: boolean;
-  variant: PopupVariant;
-  popupWidth?: number | string;
-  title?: string;
-  message?: string;
-  content?: ReactNode;
-  confirmText?: string;
-  cancelText?: string;
-  onClose: () => void;
-  onConfirm?: () => void;
-  onCancel?: () => void;
-  confirmDisabled?: boolean;
-  showCancelButton?: boolean;
-  closeOnBackdrop?: boolean;
-  closeOnEsc?: boolean;
+  open: boolean; // 팝업 열림/닫힘 상태
+  variant: PopupVariant; // 팝업 타입 (alert | confirm | custom | datepicker)
+  popupWidth?: number | string; // 팝업 최대 너비(px 숫자 또는 CSS 문자열)
+  title?: string; // 제목 영역 텍스트
+  message?: string; // 기본 본문 메시지 (content 없을 때 사용)
+  content?: ReactNode; // 커스텀 본문 콘텐츠
+  confirmText?: string; // 확인 버튼 텍스트
+  cancelText?: string; // 취소 버튼 텍스트
+  onClose: () => void; // 팝업 닫기 핸들러
+  onConfirm?: () => void; // 확인 버튼 클릭 핸들러
+  onCancel?: () => void; // 취소 버튼 클릭 핸들러
+  confirmDisabled?: boolean; // 확인 버튼 비활성화 여부
+  showCancelButton?: boolean; // 취소 버튼 표시 여부 (기본: alert 제외 표시)
+  closeOnBackdrop?: boolean; // 배경 클릭 시 닫기 허용 여부
+  closeOnEsc?: boolean; // ESC 키 입력 시 닫기 허용 여부
 };
 
 export const CommonPopup = ({
@@ -73,7 +73,7 @@ export const CommonPopup = ({
   const displayContent = content ?? message;
   const shouldShowCancelButton = showCancelButton ?? variant !== 'alert';
   const shouldShowTitle = title !== undefined;
-  const popupClassName = `popup-wrap ${variant === 'alert' ? 'type-alert' : ''} ${variant === 'confirm' ? 'type-confirm' : ''}`.trim();
+  const popupClassName = `popup-wrap ${variant === 'alert' ? 'type-alert' : ''} ${variant === 'confirm' ? 'type-confirm' : ''} ${variant === 'datepicker' ? 'type-datepicker' : ''}`.trim();
 
   const handlePrimaryAction = () => {
     // onConfirm이 없으면 기본 동작으로 팝업만 닫는다.

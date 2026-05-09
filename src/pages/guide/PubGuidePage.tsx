@@ -18,8 +18,8 @@ const SAMPLE_TASKS: SampleTask[] = [
 
 export const PubGuidePage = () => {
   return (
-    <div className="page-container">
-      <h1 className="card-title">퍼블 가이드 및 샘플 페이지</h1>
+    <div className="guide-content">
+      <h1 className="guide-title">퍼블 가이드 및 샘플 페이지</h1>
 
       <div className="mt20">
         {SAMPLE_TASKS.map((task) => (

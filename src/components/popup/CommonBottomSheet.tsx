@@ -2,14 +2,14 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 export type CommonBottomSheetProps = {
-  open: boolean;
-  onClose: () => void;
-  title?: string;
-  children: ReactNode;
-  footer?: ReactNode;
-  className?: string;
-  closeOnBackdrop?: boolean;
-  closeOnEsc?: boolean;
+  open: boolean; // 바텀시트 열림/닫힘 상태
+  onClose: () => void; // 닫기 동작 핸들러
+  title?: string; // 상단에 표시할 제목
+  children: ReactNode; // 본문 영역 콘텐츠
+  footer?: ReactNode; // 하단 고정 액션 영역 콘텐츠
+  className?: string; // 바텀시트 박스에 추가할 커스텀 클래스
+  closeOnBackdrop?: boolean; // 배경 클릭 시 닫기 허용 여부
+  closeOnEsc?: boolean; // ESC 키 입력 시 닫기 허용 여부
 };
 
 export const CommonBottomSheet = ({

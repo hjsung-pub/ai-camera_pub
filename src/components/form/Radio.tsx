@@ -1,8 +1,8 @@
 import type { InputHTMLAttributes } from 'react';
 
 type RadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
-  label?: string;
-  className?: string;
+  label?: string; // 라디오 버튼 옆에 표시할 라벨 텍스트
+  className?: string; // 래퍼 label에 추가할 커스텀 클래스
 };
 
 export const Radio = ({ label = '', className, ...props }: RadioProps) => {

@@ -1,14 +1,14 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
 
 type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
-  type?: string;
-  wrapClassName?: string;
-  clearButtonLabel?: string;
-  onClear?: () => void;
-  rightSlot?: ReactNode;
-  usePasswordToggle?: boolean;
-  passwordShowLabel?: string;
-  passwordHideLabel?: string;
+  type?: string; // input type 값 (예: text, password, email)
+  wrapClassName?: string; // .ipt-wrap에 추가할 커스텀 클래스
+  clearButtonLabel?: string; // 초기화 버튼의 스크린리더 라벨
+  onClear?: () => void; // 초기화 버튼 클릭 시 실행할 콜백
+  rightSlot?: ReactNode; // 입력창 우측 액션 영역에 넣을 커스텀 노드
+  usePasswordToggle?: boolean; // password 타입에서 보기/숨기기 버튼 사용 여부
+  passwordShowLabel?: string; // 비밀번호 보기 버튼 라벨
+  passwordHideLabel?: string; // 비밀번호 숨기기 버튼 라벨
 };
 
 export const TextInput = ({

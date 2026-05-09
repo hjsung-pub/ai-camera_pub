@@ -1,16 +1,5 @@
 @use '@styles/abstracts' as *;
 
-textarea {
-  border: 1px solid #ddd;
-  border-radius: $radius-sm;
-  padding: $radius-md 12px;
-  font-size: 14px;
-}
-
-textarea:focus {
-  @include focus-ring;
-}
-
 .form-group {
   margin-bottom: 15px;
 }
@@ -39,22 +28,23 @@ textarea:focus {
 }
 
 /* ============================================================
-  form input group
+  input group
 ============================================================ */
 .ipt-group{
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 1.2rem;
 
   &.type-col{
     flex-direction: column;
+    gap: .8rem;
   }
 }
 
 
 /* ============================================================
-  form input wrap
+  input
 ============================================================ */
 .ipt-wrap {
   position: relative;
@@ -124,7 +114,7 @@ textarea:focus {
 }
 
 /* ============================================================
-  form input radio
+  radio
 ============================================================ */
 .ipt-radio {
   position: relative;
@@ -187,7 +177,7 @@ textarea:focus {
 }
 
 /* ============================================================
-  form input checkbox
+  checkbox
 ============================================================ */ 
 .ipt-check {
   position: relative;
@@ -250,7 +240,7 @@ textarea:focus {
 }
 
 /* ============================================================
-  form input switch
+  switch
 ============================================================ */
 .switch-box { 
   display: flex;
@@ -305,5 +295,148 @@ textarea:focus {
 
   .ipt-switch input[type="checkbox"] + label {
     margin: 0 .2rem;
+  }
+}
+
+/* ============================================================
+  select button
+============================================================ */
+.select-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-select {
+  position: relative;
+  width: 100%;
+  min-height: 3.6rem;
+  padding: 0.8rem 3.6rem 0.8rem 1.2rem;
+  border: 1px solid #ddd;
+  border-radius: 0.8rem;
+  background-color: #fff;
+  text-align: left;
+
+  span {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 1.2rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-right: 1px solid #666;
+    border-bottom: 1px solid #666;
+    transform: translateY(-70%) rotate(45deg);
+  }
+
+  &.is-selected span {
+    color: #222;
+  }
+}
+
+.select-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.select-option-btn {
+  width: 100%;
+  min-height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background-color: #f8f9fa;
+  color: #222;
+  text-align: left;
+  font-size: 14px;
+
+  &.is-active {
+    background-color: #e8f0ff;
+    color: #0037b8;
+    font-weight: 600;
+  }
+}
+
+/* ============================================================
+  date picker
+============================================================ */
+.btn-date {
+  position: relative;
+  width: 100%;
+  min-height: 3.6rem;
+  padding: 0.8rem 3.8rem 0.8rem 1.2rem;
+  border: 1px solid #ddd;
+  border-radius: 0.8rem;
+  background-color: #fff;
+  text-align: left;
+
+  span {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 1.2rem;
+    width: 2rem;
+    height: 2rem;
+    transform: translateY(-50%);
+    background: url('/images/icon-calendar.svg') no-repeat center / 2rem auto;
+  }
+
+  &.is-selected span {
+    color: #222;
+  }
+
+  &:disabled {
+    background-color: #f8f9fa;
+    border-color: #e8eaef;
+  }
+
+  &:disabled::after {
+    background-image: url('/images/icon-calendar-dis.svg');
+  }
+}
+
+
+
+/* ============================================================
+  textarea
+============================================================ */
+.textarea-box {
+  border: 1px solid #c4c9d5;
+  border-radius: .8rem;
+  transition: border .3s ease-out;
+  overflow: hidden;
+
+  textarea{
+    width: 100%;
+    height: 9.6rem;
+    padding: 1rem 1.2rem;
+    line-height: 1.33;
+    border: 0;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:disabled {
+      background-color: #f8f9fa;
+      color: #999;
+    }
+  }
+
+  &:focus-within {
+    border-color: #0037b8;
   }
 }
