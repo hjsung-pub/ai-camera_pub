@@ -17,26 +17,20 @@ export const HomePage = () => {
   const { data: usersResponse, isLoading: usersLoading, error: usersError } = useApiQuery(
     ['users'],
     getUsersApi(),
-    {
-      enabled: !!user, // 로그인된 경우에만 호출
-    }
+    { enabled: !!user }, // 로그인된 경우에만 호출
   );
 
   // React Query 뮤테이션 예제: 사용자 정보 업데이트
   const updateUserMutation = useApiMutation(
     updateUserApi(''), // 실제로는 동적 ID 사용
     {
+      invalidateKeys: [['users']], // 성공 시 users 목록 자동 갱신
       onSuccess: (data) => {
         if (data.success) {
           alert('사용자 정보가 업데이트되었습니다!');
-          // 사용자 목록 쿼리 무효화하여 새로고침
-          // queryClient.invalidateQueries(['users']);
         }
       },
-      onError: (error) => {
-        alert('업데이트에 실패했습니다: ' + error.message);
-      },
-    }
+    },
   );
 
   useEffect(() => {
