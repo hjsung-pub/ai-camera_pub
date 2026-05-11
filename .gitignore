@@ -1,6 +1,12 @@
 # dependencies
 node_modules/
 
+# lock files (yarn 사용 — package-lock.json은 무시)
+package-lock.json
+
+# TypeScript 빌드 캐시
+tsconfig.tsbuildinfo
+
 # build outputs
 dist/
 build/
